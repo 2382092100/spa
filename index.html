@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éden Wellness | SPA & Bienestar de Lujo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700;800;900&family=Cormorant+Garamond:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a1a1f;
+            --secondary: #d4b483;
+            --accent: #a87c52;
+            --light: #f8f5f2;
+            --dark: #081216;
+            --sand: #e8dcc7;
+            --stone: #c4b8a5;
+            --water: #a3c4bc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--light);
+            color: var(--primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .sans-serif {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Preloader de SPA */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--secondary);
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .loader-logo::after {
+            content: 'Wellness';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .loader-spa {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            margin-bottom: 2rem;
+        }
+
+        .spa-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin: 0 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .spa-icon:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .spa-icon:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Header elegante de SPA */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(248, 245, 242, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 180, 131, 0.1);
+        }
+
+        header.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 5px 20px rgba(10, 26, 31, 0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo-main span {
+            color: var(--secondary);
+        }
+
+        .logo-tagline {
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--secondary), transparent);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .reserve-btn {
+            padding: 0.8rem 2rem;
+            background: var(--secondary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .reserve-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.2);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Hero Section - Experiencia de Bienestar */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(10, 26, 31, 0.2), rgba(10, 26, 31, 0.4)), 
+                        url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            color: var(--light);
+        }
+
+        .hero-content {
+            width: 100%;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            color: var(--light);
+        }
+
+        .hero-title span {
+            color: var(--secondary);
+            display: block;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            color: var(--sand);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 3rem;
+            color: rgba(248, 245, 242, 0.9);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.3rem 3rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(212, 180, 131, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 180, 131, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-8px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            z-index: 2;
+        }
+
+        .scroll-text {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--sand);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .scroll-icon {
+            width: 20px;
+            height: 35px;
+            border: 2px solid var(--sand);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-icon::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 10px;
+            background-color: var(--sand);
+            border-radius: 2px;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, 10px); opacity: 0; }
+        }
+
+        /* Sección de Experiencias */
+        .experiences {
+            padding: 8rem 5%;
+            background: var(--light);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .section-title span {
+            color: var(--secondary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), transparent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: var(--light);
+            border-radius: 0;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 500px;
+            border: 1px solid rgba(212, 180, 131, 0.1);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(10, 26, 31, 0.1);
+        }
+
+        .experience-image {
+            height: 60%;
+            overflow: hidden;
+        }
+
+        .experience-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .experience-card:hover .experience-image img {
+            transform: scale(1.05);
+        }
+
+        .experience-content {
+            padding: 2.5rem;
+            height: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .experience-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .experience-content p {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .experience-price {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Sección de Tratamientos */
+        .treatments {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--sand) 0%, var(--light) 100%);
+            position: relative;
+        }
+
+        .treatments-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .treatment-card {
+            background: var(--light);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(212, 180, 131, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .treatment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(10, 26, 31, 0.1);
+        }
+
+        .treatment-icon {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            height: 80px;
+        }
+
+        .treatment-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .treatment-card p {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .treatment-duration {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Galería del SPA */
+        .spa-gallery {
+            padding: 8rem 5%;
+            background: var(--light);
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 26, 31, 0.7) 0%, transparent 50%, rgba(10, 26, 31, 0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .gallery-overlay p {
+            color: var(--sand);
+            font-size: 0.9rem;
+        }
+
+        /* Sección de Beneficios */
+        .benefits {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--light);
+            position: relative;
+        }
+
+        .benefits-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .benefits-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: var(--light);
+        }
+
+        .benefits-content h2 span {
+            color: var(--secondary);
+        }
+
+        .benefits-content p {
+            font-size: 1.2rem;
+            color: rgba(248, 245, 242, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .benefits-list i {
+            color: var(--secondary);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .benefits-image {
+            position: relative;
+        }
+
+        .benefits-image img {
+            width: 100%;
+            border-radius: 0;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Reservas */
+        .booking {
+            padding: 8rem 5%;
+            background: var(--light);
+            position: relative;
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .booking-info h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .booking-info h2 span {
+            color: var(--secondary);
+        }
+
+        .booking-info p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-top: 3rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 1.5rem;
+            width: 30px;
+        }
+
+        .contact-detail-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .contact-detail-text p {
+            margin-bottom: 0;
+            color: var(--accent);
+        }
+
+        .booking-form {
+            background: var(--light);
+            padding: 3.5rem;
+            border: 1px solid rgba(212, 180, 131, 0.2);
+            box-shadow: 0 20px 40px rgba(10, 26, 31, 0.05);
+        }
+
+        .booking-form h3 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(248, 245, 242, 0.8);
+            border: 1px solid rgba(212, 180, 131, 0.3);
+            color: var(--primary);
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(212, 180, 131, 0.2);
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            padding: 1.3rem 3rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.3);
+        }
+
+        /* Footer elegante */
+        footer {
+            background: var(--primary);
+            padding: 6rem 5% 3rem;
+            color: var(--light);
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 5rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-about p {
+            color: rgba(248, 245, 242, 0.7);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 0;
+            background: rgba(248, 245, 242, 0.05);
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            border: 1px solid rgba(212, 180, 131, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h3 {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(248, 245, 242, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(248, 245, 242, 0.1);
+            color: rgba(248, 245, 242, 0.5);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Elementos decorativos */
+        .leaf-decoration {
+            position: absolute;
+            font-size: 5rem;
+            color: rgba(212, 180, 131, 0.1);
+            z-index: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 5rem;
+            }
+            
+            .benefits-container,
+            .booking-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: var(--light);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 1001;
+                padding: 2rem;
+                box-shadow: -5px 0 20px rgba(10, 26, 31, 0.1);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .menu-btn {
+                display: block;
+            }
+            
+            .header-cta {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .experiences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .booking-form {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .loader-logo {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader de SPA -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="loader-spa">
+                <i class="fas fa-spa spa-icon"></i>
+                <i class="fas fa-leaf spa-icon"></i>
+                <i class="fas fa-water spa-icon"></i>
+            </div>
+            <div class="loader-logo">Éden</div>
+        </div>
+    </div>
+
+    <!-- Header elegante -->
+    <header id="header">
+        <div class="logo-container">
+            <a href="#" class="logo-main">É<span>d</span>en</a>
+            <div class="logo-tagline">WELLNESS SPA</div>
+        </div>
+        
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">INICIO</a></li>
+            <li><a href="#experiences">EXPERIENCIAS</a></li>
+            <li><a href="#treatments">TRATAMIENTOS</a></li>
+            <li><a href="#gallery">GALERÍA</a></li>
+            <li><a href="#benefits">BENEFICIOS</a></li>
+            <li><a href="#booking">RESERVAS</a></li>
+        </ul>
+        
+        <div class="header-cta">
+            <a href="tel:+1234567890" class="contact-icon">
+                <i class="fas fa-phone"></i>
+            </a>
+            <a href="#booking" class="reserve-btn">RESERVAR</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Bienestar <span>en su máxima expresión</span></h1>
+            <h2 class="hero-subtitle">Un oasis de paz y renovación en el corazón de la ciudad</h2>
+            <p class="hero-description">Descubre el arte del bienestar en Éden Wellness Spa, donde cada tratamiento es una experiencia sensorial diseñada para restaurar el equilibrio entre cuerpo, mente y espíritu.</p>
+            
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary">
+                    <i class="fas fa-calendar-alt"></i> RESERVAR EXPERIENCIA
+                </a>
+                <a href="#treatments" class="btn btn-outline">
+                    <i class="fas fa-spa"></i> VER TRATAMIENTOS
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <span class="scroll-text">DESCUBRIR</span>
+            <div class="scroll-icon"></div>
+        </div>
+    </section>
+
+    <!-- Experiencias -->
+    <section class="experiences" id="experiences">
+        <div class="section-header">
+            <h2 class="section-title">Experiencias <span>Signature</span></h2>
+            <p class="section-subtitle">Diseñadas para transportarte a un estado de profunda relajación y renovación</p>
+        </div>
+        
+        <div class="experiences-grid">
+            <div class="experience-card">
+                <div class="experience-image">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Renovación Total">
+                </div>
+                <div class="experience-content">
+                    <h3>Renovación Total</h3>
+                    <p>Una jornada completa de tratamientos premium que revitalizan cuerpo y mente.</p>
+                    <div class="experience-price">Desde $350</div>
+                </div>
+            </div>
+            
+            <div class="experience-card">
+                <div class="experience-image">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Detox Profundo">
+                </div>
+                <div class="experience-content">
+                    <h3>Detox Profundo</h3>
+                    <p>Elimina toxinas y recupera tu energía vital con nuestros rituales depurativos.</p>
+                    <div class="experience-price">Desde $280</div>
+                </div>
+            </div>
+            
+            <div class="experience-card">
+                <div class="experience-image">
+                    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Armonía Zen">
+                </div>
+                <div class="experience-content">
+                    <h3>Armonía Zen</h3>
+                    <p>Encuentra el equilibrio interior con terapias orientales milenarias.</p>
+                    <div class="experience-price">Desde $320</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tratamientos -->
+    <section class="treatments" id="treatments">
+        <div class="section-header">
+            <h2 class="section-title">Tratamientos <span>Especializados</span></h2>
+            <p class="section-subtitle">Cada terapia es una obra maestra de bienestar, realizada por nuestros expertos</p>
+        </div>
+        
+        <div class="treatments-container">
+            <div class="treatments-grid">
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Hidroterapia</h3>
+                    <p>Terapias acuáticas que estimulan la circulación y alivian tensiones musculares.</p>
+                    <div class="treatment-duration">90 minutos</div>
+                </div>
+                
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Masajes Terapéuticos</h3>
+                    <p>Técnicas especializadas para aliviar el dolor y mejorar la movilidad.</p>
+                    <div class="treatment-duration">60-90 minutos</div>
+                </div>
+                
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Aromaterapia</h3>
+                    <p>Uso de aceites esenciales para equilibrar emociones y promover relajación.</p>
+                    <div class="treatment-duration">75 minutos</div>
+                </div>
+                
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Tratamientos Faciales</h3>
+                    <p>Rejuvenecimiento facial personalizado según tipo de piel y necesidades.</p>
+                    <div class="treatment-duration">80 minutos</div>
+                </div>
+                
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Terapia de Piedras Calientes</h3>
+                    <p>Piedras basálticas calientes para liberar tensiones profundas.</p>
+                    <div class="treatment-duration">90 minutos</div>
+                </div>
+                
+                <div class="treatment-card">
+                    <div class="treatment-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Terapia de Sonido</h3>
+                    <p>Vibraciones sonoras que inducen estados profundos de relajación.</p>
+                    <div class="treatment-duration">60 minutos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="spa-gallery" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Nuestro <span>Santuario</span></h2>
+            <p class="section-subtitle">Un espacio diseñado para la desconexión y el rejuvenecimiento</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sala de tratamiento">
+                <div class="gallery-overlay">
+                    <h3>Sala Élite</h3>
+                    <p>Ambiente sereno para tratamientos premium</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Piscina termal">
+                <div class="gallery-overlay">
+                    <h3>Piscina Termal</h3>
+                    <p>Aguas minerales con propiedades curativas</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sala de relajación">
+                <div class="gallery-overlay">
+                    <h3>Sala de Relajación</h3>
+                    <p>Espacio para meditación y descanso profundo</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80" alt="Jardín interior">
+                <div class="gallery-overlay">
+                    <h3>Jardín Interior</h3>
+                    <p>Naturaleza integrada para conexión total</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-container">
+            <div class="benefits-content">
+                <h2>Beneficios <span>Transformadores</span></h2>
+                <p>En Éden Wellness Spa no solo ofrecemos tratamientos, sino experiencias que transforman tu bienestar integral. Cada visita es una inversión en tu salud y calidad de vida.</p>
+                
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i> Reducción del estrés y la ansiedad</li>
+                    <li><i class="fas fa-check"></i> Mejora de la circulación sanguínea</li>
+                    <li><i class="fas fa-check"></i> Eliminación de toxinas acumuladas</li>
+                    <li><i class="fas fa-check"></i> Rejuvenecimiento celular natural</li>
+                    <li><i class="fas fa-check"></i> Fortalecimiento del sistema inmunológico</li>
+                    <li><i class="fas fa-check"></i> Restauración del equilibrio energético</li>
+                </ul>
+                
+                <a href="#booking" class="btn btn-primary" style="margin-top: 2rem;">
+                    <i class="fas fa-heart"></i> INICIAR TU TRANSFORMACIÓN
+                </a>
+            </div>
+            
+            <div class="benefits-image">
+                <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beneficios del SPA">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservas -->
+    <section class="booking" id="booking">
+        <div class="section-header">
+            <h2 class="section-title">Reserva <span>Tu Experiencia</span></h2>
+            <p class="section-subtitle">Programa tu visita y comienza tu viaje hacia el bienestar total</p>
+        </div>
+        
+        <div class="booking-container">
+            <div class="booking-info">
+                <h2>Tu <span>Bienestar</span> Nos Importa</h2>
+                <p>Nuestro equipo de especialistas está listo para crear una experiencia personalizada que se adapte a tus necesidades específicas. Contáctanos para programar tu visita o resolver cualquier duda.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-detail-text">
+                            <h4>Teléfono</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-detail-text">
+                            <h4>Correo Electrónico</h4>
+                            <p>reservas@edenwellness.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div class="contact-detail-text">
+                            <h4>Horario</h4>
+                            <p>Lunes a Domingo: 9:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-detail-text">
+                            <h4>Ubicación</h4>
+                            <p>Avenida Bienestar 123, Zona Premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="booking-form">
+                <h3>Solicitud de Reserva</h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="treatment">Tratamiento de interés</label>
+                        <select id="treatment" required>
+                            <option value="">Seleccionar tratamiento</option>
+                            <option value="renovacion">Renovación Total</option>
+                            <option value="detox">Detox Profundo</option>
+                            <option value="zen">Armonía Zen</option>
+                            <option value="hidro">Hidroterapia</option>
+                            <option value="masaje">Masaje Terapéutico</option>
+                            <option value="facial">Tratamiento Facial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Fecha preferida</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Hora preferida</label>
+                        <select id="time" required>
+                            <option value="">Seleccionar hora</option>
+                            <option value="9">9:00 AM</option>
+                            <option value="10">10:00 AM</option>
+                            <option value="11">11:00 AM</option>
+                            <option value="12">12:00 PM</option>
+                            <option value="13">1:00 PM</option>
+                            <option value="14">2:00 PM</option>
+                            <option value="15">3:00 PM</option>
+                            <option value="16">4:00 PM</option>
+                            <option value="17">5:00 PM</option>
+                            <option value="18">6:00 PM</option>
+                            <option value="19">7:00 PM</option>
+                            <option value="20">8:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje adicional (opcional)</label>
+                        <textarea id="message" placeholder="Comparte cualquier necesidad especial o preferencia..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> ENVIAR SOLICITUD
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">É<span>d</span>en</div>
+                <p>Un santuario de bienestar donde la tradición se encuentra con la innovación. Nos dedicamos a ofrecer experiencias transformadoras que nutren el cuerpo, calman la mente y elevan el espíritu.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Tratamientos</h3>
+                <ul>
+                    <li><a href="#treatments">Hidroterapia</a></li>
+                    <li><a href="#treatments">Masajes Terapéuticos</a></li>
+                    <li><a href="#treatments">Aromaterapia</a></li>
+                    <li><a href="#treatments">Tratamientos Faciales</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Experiencias</h3>
+                <ul>
+                    <li><a href="#experiences">Renovación Total</a></li>
+                    <li><a href="#experiences">Detox Profundo</a></li>
+                    <li><a href="#experiences">Armonía Zen</a></li>
+                    <li><a href="#experiences">Terapias Personalizadas</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+                    <li><a href="mailto:reservas@edenwellness.com">reservas@edenwellness.com</a></li>
+                    <li><a href="#booking">Solicitar Reserva</a></li>
+                    <li><a href="#home">Visítanos</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Éden Wellness Spa. Todos los derechos reservados. | Diseñado para el bienestar integral</p>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 800);
+            }, 2000);
+        });
+
+        // Menú móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if(window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Formulario de reservas
+        const bookingForm = document.getElementById('bookingForm');
+        
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const treatment = document.getElementById('treatment').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('message').value;
+            
+            // Mostrar confirmación
+            const submitBtn = bookingForm.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> RESERVA SOLICITADA';
+            submitBtn.style.background = 'var(--accent)';
+            
+            // Crear mensaje de confirmación
+            setTimeout(() => {
+                alert(`¡Gracias ${name}! Tu solicitud de reserva para ${treatment} el ${date} a las ${time}:00 ha sido recibida. Te contactaremos pronto para confirmar.`);
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = 'var(--secondary)';
+                
+                // Resetear formulario
+                bookingForm.reset();
+            }, 1000);
+        });
+        
+        // Galería interactiva
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                const title = this.querySelector('h3').textContent;
+                const desc = this.querySelector('p').textContent;
+                
+                // Crear lightbox
+                const lightbox = document.createElement('div');
+                lightbox.style.position = 'fixed';
+                lightbox.style.top = '0';
+                lightbox.style.left = '0';
+                lightbox.style.width = '100%';
+                lightbox.style.height = '100%';
+                lightbox.style.backgroundColor = 'rgba(10, 26, 31, 0.97)';
+                lightbox.style.zIndex = '2000';
+                lightbox.style.display = 'flex';
+                lightbox.style.justifyContent = 'center';
+                lightbox.style.alignItems = 'center';
+                lightbox.style.flexDirection = 'column';
+                lightbox.style.padding = '2rem';
+                
+                // Imagen en lightbox
+                const lightboxImg = document.createElement('img');
+                lightboxImg.src = imgSrc;
+                lightboxImg.style.maxWidth = '90%';
+                lightboxImg.style.maxHeight = '70%';
+                lightboxImg.style.objectFit = 'contain';
+                lightboxImg.style.border = '1px solid var(--secondary)';
+                
+                // Contenido
+                const lightboxContent = document.createElement('div');
+                lightboxContent.style.textAlign = 'center';
+                lightboxContent.style.marginTop = '2rem';
+                lightboxContent.style.color = 'var(--light)';
+                lightboxContent.style.maxWidth = '600px';
+                
+                const lightboxTitle = document.createElement('h3');
+                lightboxTitle.textContent = title;
+                lightboxTitle.style.color = 'var(--secondary)';
+                lightboxTitle.style.fontSize = '2rem';
+                lightboxTitle.style.marginBottom = '1rem';
+                
+                const lightboxDesc = document.createElement('p');
+                lightboxDesc.textContent = desc;
+                lightboxDesc.style.color = 'var(--sand)';
+                lightboxDesc.style.fontSize = '1.2rem';
+                
+                // Botón de cerrar
+                const closeBtn = document.createElement('button');
+                closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                closeBtn.style.position = 'absolute';
+                closeBtn.style.top = '2rem';
+                closeBtn.style.right = '2rem';
+                closeBtn.style.background = 'none';
+                closeBtn.style.border = 'none';
+                closeBtn.style.color = 'var(--secondary)';
+                closeBtn.style.fontSize = '2.5rem';
+                closeBtn.style.cursor = 'pointer';
+                closeBtn.style.transition = 'transform 0.3s ease';
+                
+                closeBtn.addEventListener('mouseover', () => {
+                    closeBtn.style.transform = 'rotate(90deg)';
+                });
+                
+                closeBtn.addEventListener('mouseout', () => {
+                    closeBtn.style.transform = 'rotate(0deg)';
+                });
+                
+                closeBtn.addEventListener('click', () => {
+                    document.body.removeChild(lightbox);
+                });
+                
+                // Cerrar al hacer clic fuera de la imagen
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        document.body.removeChild(lightbox);
+                    }
+                });
+                
+                // Agregar elementos al lightbox
+                lightboxContent.appendChild(lightboxTitle);
+                lightboxContent.appendChild(lightboxDesc);
+                
+                lightbox.appendChild(closeBtn);
+                lightbox.appendChild(lightboxImg);
+                lightbox.appendChild(lightboxContent);
+                
+                // Agregar lightbox al body
+                document.body.appendChild(lightbox);
+            });
+        });
+        
+        // Validación de fecha (no permitir fechas pasadas)
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+        
+        // Efecto de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar animación a elementos
+        document.querySelectorAll('.experience-card, .treatment-card, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+        
+        // Efecto parallax suave en hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if(hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
